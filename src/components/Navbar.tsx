@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolio";
@@ -66,8 +67,14 @@ export function Navbar() {
           href="#home"
           className="group inline-flex items-center gap-2.5 rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold-border bg-navy-deep font-serif text-xs font-bold tracking-wider text-gold-light shadow-sm transition-colors group-hover:border-gold-primary">
-            VMR
+          <span className="relative inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gold-border bg-navy-deep shadow-sm transition-colors group-hover:border-gold-primary">
+            <Image
+              src="/images/vr-icon.png"
+              alt="VR Monogram"
+              fill
+              sizes="36px"
+              className="object-cover"
+            />
           </span>
           <span className="hidden font-serif text-base font-semibold tracking-tight text-navy-deep sm:inline-block">
             Vamsi Reddy

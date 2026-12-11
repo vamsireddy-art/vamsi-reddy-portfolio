@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import Image from "next/image";
 import { Mail } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
@@ -21,8 +22,14 @@ export function Footer() {
           {/* Brand & Short Description */}
           <div className="md:col-span-5">
             <div className="inline-flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold-primary/40 bg-navy-secondary font-serif text-xs font-bold tracking-wider text-gold-light">
-                VMR
+              <span className="relative inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gold-primary/40 bg-navy-secondary">
+                <Image
+                  src="/images/vr-icon.png"
+                  alt="VR Monogram"
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
               </span>
               <span className="font-serif text-lg font-semibold text-white">
                 {PORTFOLIO_CONFIG.brand.fullName}

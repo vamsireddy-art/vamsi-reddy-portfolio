@@ -6,7 +6,7 @@ export function Certifications() {
   return (
     <section
       id="certifications"
-      className="border-t border-border-subtle bg-bg-secondary/40 py-20 sm:py-28"
+      className="border-t border-border-subtle bg-bg-secondary py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -18,20 +18,23 @@ export function Certifications() {
         <div className="grid gap-5 sm:grid-cols-2">
           {PORTFOLIO_CONFIG.certifications.map((cert, idx) => (
             <Reveal key={cert.id} delay={idx * 0.06}>
-              <div className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-primary/45">
+              <div className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-bg-card p-6 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-primary hover:shadow-md hover:shadow-navy-deep/5">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-primary/25 bg-accent-primary/10 text-accent-highlight">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold-border bg-gold-light/20 text-gold-hover transition-colors duration-300 group-hover:border-gold-primary group-hover:bg-navy-deep group-hover:text-gold-light">
                     <Award className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-accent-secondary">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-gold-hover">
                       {cert.category}
                     </span>
-                    <h3 className="mt-1 text-base font-semibold leading-snug text-text-primary">
+                    <h3 className="mt-1 font-serif text-lg font-semibold leading-snug text-navy-deep">
                       {cert.title}
                     </h3>
-                    <p className="mt-1 text-sm text-text-secondary">
-                      Issued by <span className="text-text-primary">{cert.issuer}</span>
+                    <p className="mt-1.5 text-sm text-text-secondary">
+                      Issued by{" "}
+                      <span className="font-medium text-navy-secondary">
+                        {cert.issuer}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -42,7 +45,7 @@ export function Certifications() {
                       href={cert.verificationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-highlight hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-hover hover:underline"
                     >
                       Verify Credential
                       <ExternalLink className="h-3.5 w-3.5" />

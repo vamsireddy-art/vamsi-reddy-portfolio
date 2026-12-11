@@ -10,10 +10,10 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { PORTFOLIO_CONFIG } from "@/data/portfolio";
 import { isValidEmail } from "@/lib/utils";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 
 interface FormState {
   name: string;
@@ -122,7 +122,10 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="border-t border-border-subtle py-20 sm:py-28">
+    <section
+      id="contact"
+      className="border-t border-border-subtle bg-bg-primary py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="08 / Contact"
@@ -133,19 +136,19 @@ export function Contact() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Contact Details Column */}
           <Reveal className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-border-subtle bg-bg-card p-6">
-              <h3 className="text-base font-semibold text-text-primary">
+            <div className="rounded-2xl border border-border-subtle bg-bg-card p-6 shadow-xs sm:p-7">
+              <h3 className="font-serif text-lg font-semibold text-navy-deep">
                 Direct Contact
               </h3>
-              <div className="mt-5 space-y-4">
+              <div className="mt-5 space-y-3.5">
                 <a
                   href={`mailto:${PORTFOLIO_CONFIG.personal.email}`}
-                  className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-bg-elevated/60 p-3.5 transition-colors hover:border-accent-primary/45"
+                  className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-bg-primary p-3.5 transition-colors hover:border-gold-primary"
                 >
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-highlight" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-hover" />
                   <div className="min-w-0">
-                    <p className="text-xs text-text-secondary">Email</p>
-                    <p className="truncate text-sm font-medium text-text-primary">
+                    <p className="text-xs font-medium text-text-secondary">Email</p>
+                    <p className="truncate text-sm font-medium text-navy-deep">
                       {PORTFOLIO_CONFIG.personal.email}
                     </p>
                   </div>
@@ -153,22 +156,22 @@ export function Contact() {
 
                 <a
                   href={`tel:${PORTFOLIO_CONFIG.personal.phone.replace(/\s+/g, "")}`}
-                  className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-bg-elevated/60 p-3.5 transition-colors hover:border-accent-primary/45"
+                  className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-bg-primary p-3.5 transition-colors hover:border-gold-primary"
                 >
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent-secondary" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-hover" />
                   <div>
-                    <p className="text-xs text-text-secondary">Phone</p>
-                    <p className="text-sm font-medium text-text-primary">
+                    <p className="text-xs font-medium text-text-secondary">Phone</p>
+                    <p className="text-sm font-medium text-navy-deep">
                       {PORTFOLIO_CONFIG.personal.phone}
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-bg-elevated/60 p-3.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-highlight" />
+                <div className="flex items-start gap-3.5 rounded-xl border border-border-subtle bg-bg-primary p-3.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-hover" />
                   <div>
-                    <p className="text-xs text-text-secondary">Location</p>
-                    <p className="text-sm font-medium text-text-primary">
+                    <p className="text-xs font-medium text-text-secondary">Location</p>
+                    <p className="text-sm font-medium text-navy-deep">
                       {PORTFOLIO_CONFIG.personal.location}
                     </p>
                   </div>
@@ -176,26 +179,26 @@ export function Contact() {
               </div>
 
               <div className="mt-6 border-t border-border-subtle pt-5">
-                <p className="text-xs font-medium uppercase tracking-wider text-text-secondary">
+                <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   Social Profiles
                 </p>
-                <div className="mt-3 flex gap-3">
+                <div className="mt-3 flex flex-wrap gap-3">
                   <a
                     href={PORTFOLIO_CONFIG.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-bg-elevated px-3.5 py-2 text-xs font-medium text-text-primary transition-colors hover:border-accent-primary/50"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-gold-border bg-bg-primary px-4 py-2 text-xs font-semibold text-navy-deep transition-colors hover:border-gold-primary hover:bg-navy-deep hover:text-white"
                   >
-                    <LinkedInIcon className="h-4 w-4 text-accent-secondary" />
+                    <LinkedInIcon className="h-4 w-4 text-gold-hover" />
                     LinkedIn
                   </a>
                   <a
                     href={PORTFOLIO_CONFIG.social.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-bg-elevated px-3.5 py-2 text-xs font-medium text-text-primary transition-colors hover:border-accent-primary/50"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-gold-border bg-bg-primary px-4 py-2 text-xs font-semibold text-navy-deep transition-colors hover:border-gold-primary hover:bg-navy-deep hover:text-white"
                   >
-                    <GitHubIcon className="h-4 w-4 text-accent-highlight" />
+                    <GitHubIcon className="h-4 w-4 text-gold-hover" />
                     GitHub
                   </a>
                 </div>
@@ -208,7 +211,7 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-border-subtle bg-bg-card p-6 sm:p-8"
+              className="rounded-2xl border border-gold-border bg-bg-card p-6 shadow-xs sm:p-8"
             >
               {/* Honeypot field hidden from real users */}
               <div className="hidden" aria-hidden="true">
@@ -228,28 +231,28 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-medium text-text-secondary"
+                    className="mb-1.5 block text-xs font-semibold text-navy-deep"
                   >
-                    Name
+                    Full Name
                   </label>
                   <input
                     id="contact-name"
                     name="name"
                     type="text"
                     required
-                    placeholder="Your name"
+                    placeholder="Your full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-xl border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary"
+                    className="w-full rounded-xl border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm text-navy-deep placeholder:text-text-muted focus:border-gold-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-light/60"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-medium text-text-secondary"
+                    className="mb-1.5 block text-xs font-semibold text-navy-deep"
                   >
-                    Email
+                    Email Address
                   </label>
                   <input
                     id="contact-email"
@@ -259,7 +262,7 @@ export function Contact() {
                     placeholder="you@example.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full rounded-xl border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary"
+                    className="w-full rounded-xl border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm text-navy-deep placeholder:text-text-muted focus:border-gold-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-light/60"
                   />
                 </div>
               </div>
@@ -267,7 +270,7 @@ export function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-xs font-medium text-text-secondary"
+                  className="mb-1.5 block text-xs font-semibold text-navy-deep"
                 >
                   Subject
                 </label>
@@ -279,14 +282,14 @@ export function Contact() {
                   placeholder="Internship opportunity / Project collaboration"
                   value={form.subject}
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                  className="w-full rounded-xl border border-border-subtle bg-bg-secondary px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary"
+                  className="w-full rounded-xl border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm text-navy-deep placeholder:text-text-muted focus:border-gold-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-light/60"
                 />
               </div>
 
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-medium text-text-secondary"
+                  className="mb-1.5 block text-xs font-semibold text-navy-deep"
                 >
                   Message
                 </label>
@@ -298,7 +301,7 @@ export function Contact() {
                   placeholder="Tell me about your project, role, or idea..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full resize-y rounded-xl border border-border-subtle bg-bg-secondary px-4 py-3 text-sm text-text-primary placeholder:text-text-secondary/50 focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary"
+                  className="w-full resize-y rounded-xl border border-border-subtle bg-bg-primary px-4 py-3 text-sm text-navy-deep placeholder:text-text-muted focus:border-gold-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-light/60"
                 />
               </div>
 
@@ -307,26 +310,26 @@ export function Contact() {
                   role="status"
                   className={`mt-5 rounded-xl border p-4 text-sm ${
                     feedback.type === "success"
-                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                       : feedback.type === "fallback"
-                        ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
-                        : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                        ? "border-gold-border bg-gold-light/20 text-navy-deep"
+                        : "border-rose-200 bg-rose-50 text-rose-900"
                   }`}
                 >
                   <div className="flex items-start gap-2.5">
                     {feedback.type === "success" ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     ) : (
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold-hover" />
                     )}
                     <div className="space-y-2">
                       <p>{feedback.message}</p>
                       {feedback.type === "fallback" ? (
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-100 hover:bg-amber-500/30"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-navy-deep px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-navy-secondary"
                         >
-                          <Mail className="h-3.5 w-3.5" />
+                          <Mail className="h-3.5 w-3.5 text-gold-light" />
                           Open in Email App ({PORTFOLIO_CONFIG.personal.email})
                         </a>
                       ) : null}
@@ -339,7 +342,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-primary/20 transition-all hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gold-primary px-6 py-3 text-sm font-semibold text-white shadow-md shadow-gold-primary/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2"
                 >
                   {submitting ? (
                     <>
@@ -356,7 +359,7 @@ export function Contact() {
 
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-accent-highlight"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary transition-colors hover:text-gold-hover"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   Or email directly

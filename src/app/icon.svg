@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#08090D" />
-  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#vmr_grad)" stroke-width="2" />
+  <rect width="64" height="64" rx="16" fill="#080B12" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#3B82F6" stroke-width="2" />
   <path
     d="M15 21L23.5 43L32 21M36 43V21H43.5C47.5 21 50 23.4 50 27C50 30.6 47.5 33 43.5 33H36M43 33L49.5 43"
-    stroke="#F8FAFC"
+    stroke="#FFFFFF"
     stroke-width="3.6"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <circle cx="53" cy="43" r="3" fill="#8B5CF6" />
-  <defs>
-    <linearGradient id="vmr_grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8B5CF6" />
-      <stop offset="1" stop-color="#38BDF8" />
-    </linearGradient>
-  </defs>
+  <circle cx="53" cy="43" r="3" fill="#3B82F6" />
 </svg>

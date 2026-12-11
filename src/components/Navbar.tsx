@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { ThemeToggle } from "./ThemeToggle";
+import { useSafeReducedMotion } from "./MotionPrimitives";
 
 export function Navbar() {
+  const prefersReduced = useSafeReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -52,8 +54,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full transition-all duration-300",
         scrolled
-          ? "glass-panel border-b border-border-subtle shadow-sm"
-          : "border-b border-transparent bg-transparent"
+          ? "glass-nav border-b border-border-subtle shadow-[0_4px_20px_-8px_rgba(8,20,38,0.08)]"
+          : "border-b border-transparent bg-bg-primary/75 backdrop-blur-md"
       )}
     >
       <nav
@@ -62,15 +64,17 @@ export function Navbar() {
       >
         <a
           href="#home"
-          className="group inline-flex items-center gap-1 font-mono text-lg font-bold tracking-tight text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-md px-1"
+          className="group inline-flex items-center gap-2.5 rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
         >
-          <span>VMR</span>
-          <span className="text-accent-primary transition-transform group-hover:scale-125">
-            .
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold-border bg-navy-deep font-serif text-xs font-bold tracking-wider text-gold-light shadow-sm transition-colors group-hover:border-gold-primary">
+            VMR
+          </span>
+          <span className="hidden font-serif text-base font-semibold tracking-tight text-navy-deep sm:inline-block">
+            Vamsi Reddy
           </span>
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {PORTFOLIO_CONFIG.navigation.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -79,27 +83,38 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary",
+                  "relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary",
                   isActive
-                    ? "bg-accent-primary/12 text-accent-highlight"
-                    : "text-text-secondary hover:bg-bg-elevated/60 hover:text-text-primary"
+                    ? "text-navy-deep"
+                    : "text-text-secondary hover:text-navy-deep"
                 )}
               >
                 {item.label}
+                {isActive ? (
+                  <motion.span
+                    layoutId="nav-active-indicator"
+                    transition={
+                      prefersReduced
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                    aria-hidden="true"
+                    className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold-primary"
+                  />
+                ) : null}
               </a>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-bg-card text-text-secondary transition-colors hover:border-accent-primary/50 hover:text-text-primary md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-bg-card text-navy-deep transition-colors hover:border-gold-primary hover:text-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -109,7 +124,7 @@ export function Navbar() {
       {mobileOpen ? (
         <div
           id="mobile-nav-menu"
-          className="glass-panel border-t border-border-subtle px-4 py-4 md:hidden"
+          className="glass-nav border-t border-border-subtle px-4 py-4 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {PORTFOLIO_CONFIG.navigation.map((item) => {
@@ -120,13 +135,16 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-accent-primary/12 text-accent-highlight"
-                      : "text-text-secondary hover:bg-bg-elevated hover:text-text-primary"
+                      ? "border border-gold-border bg-gold-light/20 text-navy-deep"
+                      : "text-text-secondary hover:bg-bg-secondary hover:text-navy-deep"
                   )}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive ? (
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold-primary" />
+                  ) : null}
                 </a>
               );
             })}

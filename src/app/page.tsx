@@ -9,7 +9,6 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import {
   BackToTopButton,
-  CursorGlow,
   ScrollProgressBar,
 } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
@@ -24,7 +23,6 @@ export default function HomePage() {
   return (
     <>
       <ScrollProgressBar />
-      <CursorGlow />
       <Navbar />
       <main className="flex-1">
         <Hero hasResume={hasResume} />

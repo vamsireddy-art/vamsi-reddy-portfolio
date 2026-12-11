@@ -71,7 +71,7 @@ export const PORTFOLIO_CONFIG = {
     lastName: "Vamsi Reddy",
     headline: "Building Digital Experiences That Solve Real-World Problems.",
     supportingDescription:
-      "I build modern web applications, intelligent features, and practical software solutions using full-stack technologies and programming.",
+      "Computer Science Engineering student passionate about building modern web applications, solving real-world problems and developing AI-powered solutions.",
     rotatingRoles: [
       "Full-Stack Developer",
       "Python Developer",
@@ -79,7 +79,7 @@ export const PORTFOLIO_CONFIG = {
       "Software Developer",
     ],
     introduction:
-      "I am a Computer Science Engineering student passionate about building innovative digital products and scalable web applications. I enjoy transforming real-world problems into practical solutions using modern web technologies, Python, databases, and AI-powered features. I continuously explore emerging technologies and focus on developing applications that combine functionality, usability, and performance.",
+      "Computer Science Engineering student passionate about building modern web applications, solving real-world problems and developing AI-powered solutions.",
     location: "Tanuku, Andhra Pradesh, India",
     email: "mohanvamsireddykarri@gmail.com",
     phone: "+91 8008343494",
@@ -89,7 +89,7 @@ export const PORTFOLIO_CONFIG = {
     },
   },
   social: {
-    linkedin: "https://www.linkedin.com/in/mohan-vamsi-reddy-karri-236b11322/",
+    linkedin: "https://www.linkedin.com/in/karri-mohan-vamsi-reddy-236b11322/",
     github: "https://github.com/vamsireddy-art",
   },
   navigation: [
@@ -98,8 +98,8 @@ export const PORTFOLIO_CONFIG = {
     { label: "Skills", href: "#skills", id: "skills" },
     { label: "Projects", href: "#projects", id: "projects" },
     { label: "Experience", href: "#experience", id: "experience" },
-    { label: "Education", href: "#education", id: "education" },
     { label: "Certifications", href: "#certifications", id: "certifications" },
+    { label: "Education", href: "#education", id: "education" },
     { label: "Contact", href: "#contact", id: "contact" },
   ],
   about: {
@@ -133,42 +133,42 @@ export const PORTFOLIO_CONFIG = {
   skills: [
     {
       id: "languages",
-      title: "Programming Languages",
+      title: "Programming",
       iconName: "code",
       items: ["C", "C++", "Java", "Python"],
     },
     {
       id: "frontend",
-      title: "Frontend Development",
+      title: "Frontend",
       iconName: "layout",
       items: ["HTML", "CSS", "JavaScript", "React.js", "Tailwind CSS"],
     },
     {
       id: "backend",
-      title: "Backend Development",
+      title: "Backend",
       iconName: "server",
       items: ["Node.js", "Express.js", "REST APIs"],
     },
     {
       id: "databases",
-      title: "Databases",
+      title: "Database",
       iconName: "database",
       items: ["MongoDB", "MySQL", "Supabase"],
     },
     {
       id: "fundamentals",
-      title: "Computer Science Fundamentals",
+      title: "Core Computer Science",
       iconName: "cpu",
       items: [
         "Data Structures",
-        "Database Management Systems",
+        "DBMS",
         "Operating Systems",
-        "Object-Oriented Programming",
+        "OOPs",
       ],
     },
     {
       id: "tools",
-      title: "Developer Tools",
+      title: "Tools",
       iconName: "wrench",
       items: ["Git", "GitHub", "VS Code", "Google Cloud", "Power BI", "Microsoft Excel"],
     },

@@ -1,58 +1,38 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+
+const emptySubscribe = () => () => {};
+
+/**
+ * Returns `false` during SSR and initial hydration to guarantee matching markup,
+ * then reflects `prefers-reduced-motion` on the client.
+ */
+export function useSafeReducedMotion(): boolean {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const prefersReduced = useReducedMotion();
+  return isClient && Boolean(prefersReduced);
+}
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 30,
+    stiffness: 200,
+    damping: 32,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-accent-primary via-accent-highlight to-accent-secondary"
+      className="motion-reduce:hidden fixed top-0 left-0 right-0 z-50 h-[2.5px] origin-left bg-gold-primary"
       style={{ scaleX }}
-    />
-  );
-}
-
-export function CursorGlow() {
-  const prefersReduced = useReducedMotion();
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    if (prefersReduced) return;
-    if (typeof window === "undefined") return;
-    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!isFinePointer) return;
-
-    const handleMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-    };
-    const handleLeave = () => setPos(null);
-
-    window.addEventListener("mousemove", handleMove, { passive: true });
-    document.addEventListener("mouseleave", handleLeave);
-    return () => {
-      window.removeEventListener("mousemove", handleMove);
-      document.removeEventListener("mouseleave", handleLeave);
-    };
-  }, [prefersReduced]);
-
-  if (!pos || prefersReduced) return null;
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 hidden transition-opacity duration-300 lg:block"
-      style={{
-        background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(139, 92, 246, 0.07), transparent 42%)`,
-      }}
     />
   );
 }
@@ -76,7 +56,7 @@ export function BackToTopButton() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-bg-card/90 text-text-primary shadow-lg backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-accent-primary/60 hover:text-accent-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+      className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-border bg-navy-deep text-gold-light shadow-lg shadow-navy-deep/15 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-primary hover:bg-navy-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
     >
       <ArrowUp className="h-4 w-4" />
     </button>
@@ -92,18 +72,18 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
+  const prefersReduced = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: prefersReduced ? 0 : 0.5,
+        delay: prefersReduced ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={className}
     >
       {children}
@@ -122,10 +102,13 @@ export function SectionHeader({
 }) {
   return (
     <Reveal className="mb-12 max-w-2xl">
-      <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent-highlight">
-        {eyebrow}
-      </p>
-      <h2 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
+      <div className="mb-2.5 flex items-center gap-3">
+        <span className="h-px w-6 bg-gold-primary" aria-hidden="true" />
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-gold-hover">
+          {eyebrow}
+        </p>
+      </div>
+      <h2 className="font-serif text-3xl font-semibold tracking-tight text-navy-deep sm:text-4xl">
         {title}
       </h2>
       {subtitle ? (

@@ -210,7 +210,7 @@ export const PORTFOLIO_CONFIG = {
       subtitle: "Student Reuse Marketplace",
       description:
         "PunarNova is a student-focused reuse marketplace that enables users to buy and sell pre-owned products through a digital platform. The application focuses on product discovery, secure authentication, and database-driven marketplace functionality.",
-      liveUrl: "https://punarnova.vercel.app/",
+      liveUrl: "https://punarnova.onrender.com/",
       githubUrl: "https://github.com/vamsireddy-art/PUNARNOVA",
       techStack: ["Next.js", "React.js", "Supabase", "JavaScript"],
       features: [
